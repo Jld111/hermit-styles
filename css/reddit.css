@@ -1,9 +1,26 @@
-:root, html.theme-dark, shreddit-app, body {
+:root, html, html.theme-dark, body, shreddit-app, faceplate-app {
   --color-neutral-background: #000 !important;
-  --color-neutral-background-weak: #060606 !important;
+  --color-neutral-background-weak: #000 !important;
+  --color-neutral-background-medium: #050505 !important;
   --color-neutral-background-strong: #000 !important;
-  --color-neutral-background-hover: #101010 !important;
+  --color-neutral-background-hover: #0d0d0d !important;
+  --color-neutral-background-selected: #111 !important;
+  --color-neutral-background-container: #000 !important;
+  --color-neutral-background-container-strong: #050505 !important;
+  --color-neutral-background-container-hidden: #000 !important;
+  --color-neutral-background-gilded: #050505 !important;
+  --color-secondary-background: #000 !important;
+  --color-secondary-background-hover: #0d0d0d !important;
+  --color-canvas: #000 !important;
+  --color-card-background: #000 !important;
+  --color-tone-7: #000 !important;
+  --color-tone-6: #0a0a0a !important;
   --shreddit-content-background: #000 !important;
+  background-color: #000 !important;
+}
+html, body, main, aside, header, nav, shreddit-app, shreddit-feed,
+shreddit-post, reddit-header-large, reddit-header-small,
+left-nav-top-section, #right-sidebar-container, #left-sidebar-container {
   background-color: #000 !important;
 }
 shreddit-ad-post, shreddit-comments-page-ad, faceplate-tracker[noun="promoted_post"] {
