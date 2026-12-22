@@ -1,0 +1,17 @@
+html, body, #page, #page-wrapper, #region-main, .navbar, .drawer,
+.course-section, .activity-item, footer {
+  background-color: #000 !important;
+  color: #e5e5e5 !important;
+  border-color: #1c1c1c !important;
+}
+.card, .box, .well, .list-group-item {
+  background-color: #080808 !important;
+  color: #e5e5e5 !important;
+  border-color: #1f1f1f !important;
+}
+a { color: #7cb7ff !important; }
+input, textarea, select {
+  background-color: #0d0d0d !important;
+  color: #fff !important;
+  border-color: #2a2a2a !important;
+}

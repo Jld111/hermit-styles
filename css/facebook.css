@@ -1,0 +1,27 @@
+:root, html.__fb-dark-mode, [data-color-scheme="dark"] {
+  --surface-background: #000 !important;
+  --primary-background: #000 !important;
+  --secondary-background: #000 !important;
+  --card-background: #000 !important;
+  --card-background-flat: #000 !important;
+  --wash: #000 !important;
+  --web-wash: #000 !important;
+  --header-background: #000 !important;
+  --nav-bar-background: #000 !important;
+  --popover-background: #050505 !important;
+  --comment-background: #0a0a0a !important;
+  --divider: #181818 !important;
+}
+html, body, #root, #mount_0_0, div[role="main"], div[data-pagelet="root"],
+div[data-pagelet="page"], div[data-pagelet="LeftRail"], div[data-pagelet="RightRail"],
+div[role="navigation"], div[role="complementary"], header, div[role="banner"],
+div[data-pagelet="NavBar"], div[role="feed"] > div, div[role="article"],
+div[data-pagelet="FeedUnit"], div[data-pagelet="Stories"], #m_newsfeed_stream {
+  background-color: #000 !important;
+}
+div[data-pagelet="Reels_Feed"], div[aria-label="Reels and short videos"],
+div[data-pagelet="RightRail"] a[target="_blank"],
+div[data-pagelet="RightRail"] a[href*="l.facebook.com"] {
+  display: none !important;
+}
+* { scrollbar-width: thin !important; scrollbar-color: #222 #000 !important; }

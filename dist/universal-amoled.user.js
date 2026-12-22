@@ -1,0 +1,76 @@
+// ==UserScript==
+// @name         Universal AMOLED #000000 Master
+// @namespace    https://github.com/Jld111/hermit-styles
+// @version      2.0.0
+// @match        *://*/*
+// @run-at       document-start
+// @updateURL    https://raw.githubusercontent.com/Jld111/hermit-styles/main/dist/universal-amoled.user.js
+// @downloadURL  https://raw.githubusercontent.com/Jld111/hermit-styles/main/dist/universal-amoled.user.js
+// ==/UserScript==
+(function () {
+  'use strict';
+  const STYLES = {"aistudio": ":root, html, body, main, mat-sidenav-container, header {\n  --mat-sidenav-container-background-color: #000 !important;\n  --color-v3-surface: #000 !important;\n  background-color: #000 !important;\n}", "chatgpt": ":root, html.dark, body {\n  --main-surface-primary: #000 !important;\n  --main-surface-secondary: #080808 !important;\n  --main-surface-tertiary: #121212 !important;\n  --sidebar-surface-primary: #000 !important;\n  --sidebar-surface-secondary: #0a0a0a !important;\n  --composer-surface: #0c0c0c !important;\n  background-color: #000 !important;\n}\nmain, nav, header, footer { background-color: #000 !important; }\npre { background-color: #0a0a0a !important; border: 1px solid #1c1c1c !important; }", "claude": ":root, html, body {\n  --bg-000: #000 !important;\n  --bg-100: #000 !important;\n  --bg-200: #080808 !important;\n  --bg-300: #111 !important;\n  background-color: #000 !important;\n}\nmain, nav, aside, header { background-color: #000 !important; }\npre { background-color: #0a0a0a !important; border: 1px solid #1c1c1c !important; }", "facebook": ":root, html.__fb-dark-mode, [data-color-scheme=\"dark\"] {\n  --surface-background: #000 !important;\n  --primary-background: #000 !important;\n  --secondary-background: #000 !important;\n  --card-background: #000 !important;\n  --card-background-flat: #000 !important;\n  --wash: #000 !important;\n  --web-wash: #000 !important;\n  --header-background: #000 !important;\n  --nav-bar-background: #000 !important;\n  --popover-background: #050505 !important;\n  --comment-background: #0a0a0a !important;\n  --divider: #181818 !important;\n}\nhtml, body, #root, #mount_0_0, div[role=\"main\"], div[data-pagelet=\"root\"],\ndiv[data-pagelet=\"page\"], div[data-pagelet=\"LeftRail\"], div[data-pagelet=\"RightRail\"],\ndiv[role=\"navigation\"], div[role=\"complementary\"], header, div[role=\"banner\"],\ndiv[data-pagelet=\"NavBar\"], div[role=\"feed\"] > div, div[role=\"article\"],\ndiv[data-pagelet=\"FeedUnit\"], div[data-pagelet=\"Stories\"], #m_newsfeed_stream {\n  background-color: #000 !important;\n}\ndiv[data-pagelet=\"Reels_Feed\"], div[aria-label=\"Reels and short videos\"],\ndiv[data-pagelet=\"RightRail\"] a[target=\"_blank\"],\ndiv[data-pagelet=\"RightRail\"] a[href*=\"l.facebook.com\"] {\n  display: none !important;\n}\n* { scrollbar-width: thin !important; scrollbar-color: #222 #000 !important; }", "gemini": ":root, html, body, main, mat-sidenav-container, mat-sidenav-content,\n.conversation-container, header, nav {\n  --gm3-sys-color-background: #000 !important;\n  --gm3-sys-color-surface: #000 !important;\n  --gm3-sys-color-surface-container-lowest: #000 !important;\n  --gm3-sys-color-surface-container-low: #060606 !important;\n  --gm3-sys-color-surface-container: #0a0a0a !important;\n  --gm3-sys-color-surface-container-high: #111 !important;\n  --bard-color-surface: #000 !important;\n  background-color: #000 !important;\n}\n.input-area-container, rich-textarea, pre, code {\n  background-color: #0a0a0a !important;\n}", "github": ":root, [data-color-mode=\"dark\"] {\n  --bgColor-default: #000 !important;\n  --bgColor-muted: #080808 !important;\n  --bgColor-inset: #000 !important;\n  --color-canvas-default: #000 !important;\n  --color-canvas-subtle: #080808 !important;\n  --color-canvas-inset: #000 !important;\n}\nhtml, body, header, main { background-color: #000 !important; }", "matlab": "html, body, .mw-content, main, header, nav {\n  background-color: #000 !important;\n  color: #e5e5e5 !important;\n  border-color: #1f1f1f !important;\n}\npre, code { background-color: #0a0a0a !important; }", "moodle": "html, body, #page, #page-wrapper, #region-main, .navbar, .drawer,\n.course-section, .activity-item, footer {\n  background-color: #000 !important;\n  color: #e5e5e5 !important;\n  border-color: #1c1c1c !important;\n}\n.card, .box, .well, .list-group-item {\n  background-color: #080808 !important;\n  color: #e5e5e5 !important;\n  border-color: #1f1f1f !important;\n}\na { color: #7cb7ff !important; }\ninput, textarea, select {\n  background-color: #0d0d0d !important;\n  color: #fff !important;\n  border-color: #2a2a2a !important;\n}", "portal": "html, body, main, header, nav, footer, .container, .wrapper, .content {\n  background-color: #000 !important;\n  color: #e5e5e5 !important;\n  border-color: #1f1f1f !important;\n}\n.card, .panel, .modal-content, table, tr, td, th {\n  background-color: #060606 !important;\n  color: #e5e5e5 !important;\n  border-color: #1f1f1f !important;\n}\na { color: #7cb7ff !important; }\ninput, select, textarea {\n  background-color: #0d0d0d !important;\n  color: #fff !important;\n  border-color: #2a2a2a !important;\n}", "reddit": ":root, html.theme-dark, shreddit-app, body {\n  --color-neutral-background: #000 !important;\n  --color-neutral-background-weak: #060606 !important;\n  --color-neutral-background-strong: #000 !important;\n  --color-neutral-background-hover: #101010 !important;\n  --shreddit-content-background: #000 !important;\n  background-color: #000 !important;\n}\nshreddit-ad-post, shreddit-comments-page-ad, faceplate-tracker[noun=\"promoted_post\"] {\n  display: none !important;\n}"};
+  const h = location.hostname.toLowerCase();
+
+  function injectCSS(css) {
+    if (!css) return;
+    const apply = () => {
+      let el = document.getElementById('amoled-master-theme');
+      if (!el) {
+        el = document.createElement('style');
+        el.id = 'amoled-master-theme';
+        (document.head || document.documentElement).appendChild(el);
+      }
+      el.textContent = css;
+    };
+    if (document.head || document.documentElement) apply();
+    else document.addEventListener('DOMContentLoaded', apply, { once: true });
+  }
+
+  const key =
+    h.includes('facebook.com') ? 'facebook' :
+    h.includes('gemini.google.com') ? 'gemini' :
+    h.includes('chatgpt.com') ? 'chatgpt' :
+    h.includes('claude.ai') ? 'claude' :
+    h.includes('github.com') ? 'github' :
+    h.includes('reddit.com') ? 'reddit' :
+    h.includes('aistudio.google.com') ? 'aistudio' :
+    h.includes('mathworks.com') ? 'matlab' :
+    h.includes('hcmus.edu.vn')
+      ? ((h.includes('moodle') || h.includes('courses') || h.includes('elearning')) ? 'moodle' : 'portal')
+      : null;
+
+  if (!key || !STYLES[key]) return;
+  injectCSS(STYLES[key]);
+
+  if (key === 'facebook') {
+    const nukeAds = () => {
+      const rail = document.querySelector('div[data-pagelet="RightRail"], div[role="complementary"]');
+      if (!rail) return;
+      rail.querySelectorAll('a[target="_blank"], a[href*="l.facebook.com"]').forEach(a => {
+        const card = a.closest('div[class*="x1n2onr6"]') || a.parentElement?.parentElement;
+        if (card) card.style.setProperty('display', 'none', 'important');
+      });
+      rail.querySelectorAll('span, h3, div').forEach(el => {
+        if (el.children.length === 0) {
+          const t = el.textContent.trim().toLowerCase();
+          if (t === 'sponsored' || t === 'được tài trợ') {
+            const blk = el.closest('div[class*="x1n2onr6"]') || el.parentElement;
+            if (blk) blk.style.setProperty('display', 'none', 'important');
+          }
+        }
+      });
+    };
+    let timer = null;
+    const schedule = () => {
+      if (timer) return;
+      timer = setTimeout(() => { nukeAds(); timer = null; }, 350);
+    };
+    const start = () => {
+      nukeAds();
+      const rail = document.querySelector('div[data-pagelet="RightRail"], div[role="complementary"]');
+      if (rail) new MutationObserver(schedule).observe(rail, { childList: true, subtree: true });
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+  }
+})();

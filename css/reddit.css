@@ -1,0 +1,11 @@
+:root, html.theme-dark, shreddit-app, body {
+  --color-neutral-background: #000 !important;
+  --color-neutral-background-weak: #060606 !important;
+  --color-neutral-background-strong: #000 !important;
+  --color-neutral-background-hover: #101010 !important;
+  --shreddit-content-background: #000 !important;
+  background-color: #000 !important;
+}
+shreddit-ad-post, shreddit-comments-page-ad, faceplate-tracker[noun="promoted_post"] {
+  display: none !important;
+}

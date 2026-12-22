@@ -1,0 +1,14 @@
+:root, html, body, main, mat-sidenav-container, mat-sidenav-content,
+.conversation-container, header, nav {
+  --gm3-sys-color-background: #000 !important;
+  --gm3-sys-color-surface: #000 !important;
+  --gm3-sys-color-surface-container-lowest: #000 !important;
+  --gm3-sys-color-surface-container-low: #060606 !important;
+  --gm3-sys-color-surface-container: #0a0a0a !important;
+  --gm3-sys-color-surface-container-high: #111 !important;
+  --bard-color-surface: #000 !important;
+  background-color: #000 !important;
+}
+.input-area-container, rich-textarea, pre, code {
+  background-color: #0a0a0a !important;
+}

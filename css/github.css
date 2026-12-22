@@ -1,0 +1,9 @@
+:root, [data-color-mode="dark"] {
+  --bgColor-default: #000 !important;
+  --bgColor-muted: #080808 !important;
+  --bgColor-inset: #000 !important;
+  --color-canvas-default: #000 !important;
+  --color-canvas-subtle: #080808 !important;
+  --color-canvas-inset: #000 !important;
+}
+html, body, header, main { background-color: #000 !important; }

@@ -1,0 +1,5 @@
+:root, html, body, main, mat-sidenav-container, header {
+  --mat-sidenav-container-background-color: #000 !important;
+  --color-v3-surface: #000 !important;
+  background-color: #000 !important;
+}

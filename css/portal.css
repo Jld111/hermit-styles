@@ -1,0 +1,16 @@
+html, body, main, header, nav, footer, .container, .wrapper, .content {
+  background-color: #000 !important;
+  color: #e5e5e5 !important;
+  border-color: #1f1f1f !important;
+}
+.card, .panel, .modal-content, table, tr, td, th {
+  background-color: #060606 !important;
+  color: #e5e5e5 !important;
+  border-color: #1f1f1f !important;
+}
+a { color: #7cb7ff !important; }
+input, select, textarea {
+  background-color: #0d0d0d !important;
+  color: #fff !important;
+  border-color: #2a2a2a !important;
+}
