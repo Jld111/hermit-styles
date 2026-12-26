@@ -7,7 +7,7 @@ styles = {p.stem: p.read_text(encoding="utf-8").strip() for p in sorted(css_dir.
 template = r"""// ==UserScript==
 // @name         Universal AMOLED #000000 Master
 // @namespace    https://github.com/Jld111/hermit-styles
-// @version      2.0.0
+// @version      2.1.0
 // @match        *://*/*
 // @run-at       document-start
 // @updateURL    https://raw.githubusercontent.com/Jld111/hermit-styles/main/dist/universal-amoled.user.js
@@ -72,10 +72,17 @@ template = r"""// ==UserScript==
       if (timer) return;
       timer = setTimeout(() => { nukeAds(); timer = null; }, 350);
     };
-    const start = () => {
+    const attach = () => {
       nukeAds();
       const rail = document.querySelector('div[data-pagelet="RightRail"], div[role="complementary"]');
-      if (rail) new MutationObserver(schedule).observe(rail, { childList: true, subtree: true });
+      if (rail && !rail.dataset.amoledObs) {
+        rail.dataset.amoledObs = '1';
+        new MutationObserver(schedule).observe(rail, { childList: true, subtree: true });
+      }
+    };
+    const start = () => {
+      attach();
+      setTimeout(attach, 1500);
     };
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
   }
