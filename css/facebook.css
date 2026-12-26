@@ -2,26 +2,49 @@
   --surface-background: #000 !important;
   --primary-background: #000 !important;
   --secondary-background: #000 !important;
-  --card-background: #000 !important;
-  --card-background-flat: #000 !important;
+  --base-wash: #000 !important;
   --wash: #000 !important;
   --web-wash: #000 !important;
+  --card-background: #000 !important;
+  --card-background-flat: #000 !important;
+  --card-background-raised: #080808 !important;
   --header-background: #000 !important;
   --nav-bar-background: #000 !important;
-  --popover-background: #050505 !important;
-  --comment-background: #0a0a0a !important;
-  --divider: #181818 !important;
+  --nav-bar-background-gradient: linear-gradient(to top, #000, #000) !important;
+  --messenger-card-background: #000 !important;
+  --messenger-reply-background: #0a0a0a !important;
+  --popover-background: #060606 !important;
+  --comment-background: #0c0c0c !important;
+  --secondary-button-background: #141414 !important;
+  --secondary-button-background-floating: #141414 !important;
+  --background-deemphasized: #0a0a0a !important;
+  --hosted-view-selected-state: #121212 !important;
+  --hover-overlay: rgba(255, 255, 255, 0.06) !important;
+  --divider: #1a1a1a !important;
+  --media-inner-border: rgba(255, 255, 255, 0.08) !important;
+  --glimmer-base-opaque: #121212 !important;
+  --overlay-alpha-80: rgba(0, 0, 0, 0.85) !important;
 }
-html, body, #root, #mount_0_0, div[role="main"], div[data-pagelet="root"],
-div[data-pagelet="page"], div[data-pagelet="LeftRail"], div[data-pagelet="RightRail"],
-div[role="navigation"], div[role="complementary"], header, div[role="banner"],
-div[data-pagelet="NavBar"], div[role="feed"] > div, div[role="article"],
-div[data-pagelet="FeedUnit"], div[data-pagelet="Stories"], #m_newsfeed_stream {
+
+html, body, #root, div[id^="mount_0_0"], div[role="main"],
+div[data-pagelet="root"], div[data-pagelet="page"],
+div[data-pagelet="LeftRail"], div[data-pagelet="RightRail"],
+div[role="navigation"], div[role="complementary"],
+div[role="banner"], div[role="dialog"], div[role="menu"], div[role="listbox"],
+header, div[data-pagelet="NavBar"], div[role="feed"] > div,
+div[role="article"], div[data-pagelet="FeedUnit"], div[data-pagelet="Stories"] {
   background-color: #000 !important;
 }
-div[data-pagelet="Reels_Feed"], div[aria-label="Reels and short videos"],
+
+div[data-pagelet="Reels_Feed"],
+div[aria-label="Reels and short videos"],
+div[aria-label="Reels và video ngắn"],
 div[data-pagelet="RightRail"] a[target="_blank"],
 div[data-pagelet="RightRail"] a[href*="l.facebook.com"] {
   display: none !important;
 }
-* { scrollbar-width: thin !important; scrollbar-color: #222 #000 !important; }
+
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: #222 #000 !important;
+}
