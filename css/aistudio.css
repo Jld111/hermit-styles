@@ -1,5 +1,19 @@
-:root, html, body, main, mat-sidenav-container, header {
+:root, html, body, ms-app, main, mat-sidenav-container, mat-sidenav-content,
+header, ms-header, ms-toolbar, .toolbar-container, ms-chunk-editor,
+ms-chunk-editor section.chunk-editor-main, ms-chat-bottom-overlay,
+ms-prompt-box, .prompt-box-container, ms-chat-turn, .layout-wrapper {
   --mat-sidenav-container-background-color: #000 !important;
   --color-v3-surface: #000 !important;
+  background: #000 !important;
   background-color: #000 !important;
+}
+ms-chat-bottom-overlay {
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+ms-frozen-lake-overlay {
+  display: none !important;
+}
+ms-prompt-box textarea, pre, code {
+  background-color: #0a0a0a !important;
 }
